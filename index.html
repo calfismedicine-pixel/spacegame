@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bee Simulator 3D - Last Colony</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud-top">
+        <h1>Bee Simulator 3D: Last Colony</h1>
+        <div class="resource-strip">
+          <span>Coins: <strong id="coins">0</strong></span>
+          <span>Pollen: <strong id="pollen">0</strong></span>
+          <span>Nectar: <strong id="nectar">0</strong></span>
+          <span>Hive Health: <strong id="health">100%</strong></span>
+        </div>
+      </header>
+
+      <main>
+        <section id="menu-screen" class="panel active">
+          <h2>Main Menu</h2>
+          <p class="subtitle">A cinematic survival story of the final bee colony on Earth.</p>
+          <div class="menu-buttons">
+            <button id="play-btn">Jugar / Play</button>
+            <button id="preview-btn">Previsualización</button>
+            <button id="config-btn">Configuración</button>
+            <button id="shop-btn">Tienda</button>
+          </div>
+        </section>
+
+        <section id="preview-screen" class="panel">
+          <h2>Previsualización Cinemática</h2>
+          <p class="subtitle">Mira una demo guiada del bucle principal: recolectar, volver a la colmena y defender.</p>
+          <div class="preview-layout">
+            <div class="preview-stage">
+              <div class="world-wrap" id="preview-world-wrap">
+                <div class="world-label" id="preview-world-label">Exterior · Montañas hiperrealistas</div>
+                <div class="preview-headline" id="preview-headline">Modo película: La última colmena respira.</div>
+              </div>
+              <div class="preview-controls">
+                <button id="start-preview-demo-btn">Iniciar demo automática</button>
+                <button id="stop-preview-demo-btn">Detener demo</button>
+              </div>
+            </div>
+            <div class="preview-feed">
+              <h3>Secuencia de gameplay</h3>
+              <ol id="preview-steps"></ol>
+            </div>
+          </div>
+          <button class="back-btn" data-back="menu">Back to Menu</button>
+        </section>
+
+        <section id="game-screen" class="panel">
+          <div class="world-wrap" id="world-wrap">
+            <div class="world-label" id="world-label">Outside World · Hyperreal Mountains</div>
+            <div class="cinematic-overlay" id="cinematic-overlay">
+              <h3>Modo Película Activado</h3>
+              <p>The hive breathes. Wings tremble. The last colony must survive.</p>
+            </div>
+            <div class="actions">
+              <button id="toggle-hive-btn">Enter Hive</button>
+              <button id="collect-pollen-btn">Collect Pollen</button>
+              <button id="collect-nectar-btn">Collect Nectar</button>
+              <button id="deposit-btn">Return to Hive & Deposit</button>
+            </div>
+
+            <div id="combat-panel" class="combat-panel hidden">
+              <h3>Combat Mode: Hive Under Attack</h3>
+              <p id="threat-text">Threat detected</p>
+              <div class="combat-actions">
+                <button data-defense="swarm">Swarm Counter</button>
+                <button data-defense="sting">Precision Sting</button>
+                <button data-defense="alarm">Alarm Pheromone</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-panels">
+            <div class="mission-box">
+              <h3>Current Mission</h3>
+              <p id="mission-title"></p>
+              <p id="mission-desc"></p>
+              <button id="complete-objective-btn">Complete Objective</button>
+            </div>
+
+            <div class="event-box">
+              <h3>Hive Defense Events</h3>
+              <ul id="event-log"></ul>
+            </div>
+          </aside>
+        </section>
+
+        <section id="shop-screen" class="panel">
+          <h2>Subspecies Shop</h2>
+          <p class="subtitle">Buy realistic bee subspecies skins with unique traits.</p>
+          <div class="shop-layout">
+            <div id="shop-items" class="shop-items"></div>
+            <div class="preview-box">
+              <h3>Fortnite-style Preview</h3>
+              <div id="bee-preview" class="bee-preview">
+                <div class="bee-model" id="bee-model"></div>
+              </div>
+              <h4 id="preview-name">Select a bee subspecies</h4>
+              <p id="preview-description">Choose a skin to inspect its visual profile and characteristics.</p>
+              <ul id="preview-traits"></ul>
+              <button id="buy-btn" disabled>Buy Selected Skin</button>
+            </div>
+          </div>
+          <button class="back-btn" data-back="menu">Back to Menu</button>
+        </section>
+
+        <section id="config-screen" class="panel">
+          <h2>Configuración / Settings</h2>
+          <label>
+            Cinematic Mode
+            <input type="checkbox" id="cinematic-toggle" checked />
+          </label>
+          <label>
+            Hyperreal Lighting
+            <input type="checkbox" id="lighting-toggle" checked />
+          </label>
+          <label>
+            Fixed Mountain Biome
+            <input type="checkbox" id="mountain-toggle" checked disabled />
+          </label>
+          <button class="back-btn" data-back="menu">Back to Menu</button>
+        </section>
+      </main>
+
+      <div id="lore-overlay" class="lore-overlay hidden">
+        <div class="lore-content">
+          <h2>Lore Unlocked</h2>
+          <p id="lore-text"></p>
+          <button id="close-lore-btn">Continue</button>
+        </div>
+      </div>
+
+      <div id="toast-stack" class="toast-stack"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
